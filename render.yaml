@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kol-contract-radar
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/mentions
+    envVars:
+      - key: REFRESH_TOKEN
+        generateValue: true
