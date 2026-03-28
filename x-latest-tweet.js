@@ -43,13 +43,21 @@ const { chromium } = require('playwright');
     throw new Error('No tweet candidates found');
   }
 
-  const latest = candidates[0];
+  const latestVisible = candidates[0];
+  const latestNonPinned = candidates.find((t) => !t.pinned) || null;
+
   console.log(JSON.stringify({
     handle,
-    datetime: latest.datetime,
-    pinned: latest.pinned,
-    statusLink: latest.statusLink,
-    text: latest.cleanText,
+    pinned: latestVisible.pinned ? {
+      datetime: latestVisible.datetime,
+      statusLink: latestVisible.statusLink,
+      text: latestVisible.cleanText,
+    } : null,
+    latestNonPinned: latestNonPinned ? {
+      datetime: latestNonPinned.datetime,
+      statusLink: latestNonPinned.statusLink,
+      text: latestNonPinned.cleanText,
+    } : null,
   }, null, 2));
 
   await browser.close();

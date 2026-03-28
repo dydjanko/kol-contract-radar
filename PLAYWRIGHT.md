@@ -28,4 +28,4 @@ node x-latest-tweet.js balajis
 - Runs headless by default
 - Override browser path with `PLAYWRIGHT_CHROMIUM_PATH`
 - Good for JS-heavy pages, clicking, typing, screenshots, and dynamic sites
-- On X, do not trust DOM order alone; inspect `time[datetime]`, ignore pinned labels, and sort extracted posts by timestamp
+- On X, do not trust DOM order alone; inspect `time[datetime]`, track pinned vs non-pinned separately, and sort extracted posts by timestamp
