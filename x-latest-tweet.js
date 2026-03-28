@@ -2,12 +2,13 @@ const { chromium } = require('playwright');
 
 (async () => {
   const handle = process.argv[2] || 'balajis';
-  const browser = await chromium.launch({
+  const profileDir = process.env.PLAYWRIGHT_PROFILE_DIR || '/home/user/snap/chromium/common/chromium';
+  const context = await chromium.launchPersistentContext(profileDir, {
     headless: true,
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || '/usr/bin/chromium-browser',
   });
 
-  const page = await browser.newPage({ viewport: { width: 1280, height: 2600 } });
+  const page = context.pages()[0] || await context.newPage();
   await page.goto(`https://x.com/${handle.replace(/^@/, '')}`, {
     waitUntil: 'domcontentloaded',
     timeout: 60000,
@@ -43,15 +44,15 @@ const { chromium } = require('playwright');
     throw new Error('No tweet candidates found');
   }
 
-  const latestVisible = candidates[0];
+  const pinned = candidates.find((t) => t.pinned) || null;
   const latestNonPinned = candidates.find((t) => !t.pinned) || null;
 
   console.log(JSON.stringify({
     handle,
-    pinned: latestVisible.pinned ? {
-      datetime: latestVisible.datetime,
-      statusLink: latestVisible.statusLink,
-      text: latestVisible.cleanText,
+    pinned: pinned ? {
+      datetime: pinned.datetime,
+      statusLink: pinned.statusLink,
+      text: pinned.cleanText,
     } : null,
     latestNonPinned: latestNonPinned ? {
       datetime: latestNonPinned.datetime,
@@ -60,7 +61,7 @@ const { chromium } = require('playwright');
     } : null,
   }, null, 2));
 
-  await browser.close();
+  await context.close();
 })().catch((error) => {
   console.error(error);
   process.exit(1);

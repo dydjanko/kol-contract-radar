@@ -8,6 +8,7 @@ Installed for local browser automation in this workspace.
 - System Chromium expected at: `/usr/bin/chromium-browser`
 - Smoke test script: `playwright-smoke.js`
 - X latest-tweet extractor: `x-latest-tweet.js`
+- Default persistent profile dir for authenticated browsing: `/home/user/snap/chromium/common/chromium`
 
 ## Run the smoke test
 
@@ -27,5 +28,7 @@ node x-latest-tweet.js balajis
 
 - Runs headless by default
 - Override browser path with `PLAYWRIGHT_CHROMIUM_PATH`
+- Override persistent profile dir with `PLAYWRIGHT_PROFILE_DIR`
 - Good for JS-heavy pages, clicking, typing, screenshots, and dynamic sites
-- On X, do not trust DOM order alone; inspect `time[datetime]`, track pinned vs non-pinned separately, and sort extracted posts by timestamp
+- On X, anonymous browsing can be misleading; authenticated persistent Chromium profiles expose a much more reliable timeline
+- Do not keep normal Chromium open while Playwright uses the same profile, or the profile lock will block access
